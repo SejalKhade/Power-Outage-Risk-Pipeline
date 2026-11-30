@@ -145,7 +145,7 @@ so Athena can query them, and generates the Athena `CREATE EXTERNAL TABLE` state
 | Flow on the real 3,441,325-row file: quality gate passes (0.003% quarantined), Gold built, identity check PASS | Run and passing |
 | Flow tests: full run, dirty batch stopped before Gold, S3 publish, retry of a failed upload | 8 tests in CI (`tests/test_flows_s3.py`) |
 | S3 layout, encryption, size verification, Athena DDL | Tested against a mocked S3 (moto) |
-| **Real AWS (S3 bucket + Athena row counts match the manifest)** | `python scripts/aws_check.py` writes `docs/aws_run.md` when run against an account. Not yet run. |
+| **Real AWS (S3 bucket + Athena row counts match the manifest)** | **PASS** — 6 objects uploaded to `s3://power-outage-risk-pipeline` (AES256, size-verified); Athena row counts match manifest exactly: silver 147,975, quarantine 0, gold 142. See [`docs/aws_run.md`](docs/aws_run.md). |
 
 ```bash
 export AWS_BUCKET=my-bucket        # AWS credentials via the normal chain
