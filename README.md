@@ -57,21 +57,26 @@
 Raw Data (1.5 GB CSV)
     │
     ▼
-┌─────────────────────────────────────────────────┐
-│  Medallion Pipeline  (DuckDB SQL + Prefect)      │
-│                                                  │
-│  Bronze ──► Silver ──► Quality Gate ──► Gold     │
-│  (raw)     (typed,      (fail if >1%    (1 row   │
-│            deduped,      quarantined)   /utility) │
-│            quarantine)                           │
-└──────────────────────┬──────────────────────────┘
-                       │
-          ┌────────────┼────────────┐
-          ▼            ▼            ▼
-     Amazon S3     FastAPI      Gradio
-     + Athena      /predict     Dashboard
-     (Parquet,     /health      (HF Spaces)
-      partitioned) /docs
+┌──────────────────────────────────────────────────────────────────┐
+│  Medallion Pipeline                                               │
+│                                                                  │
+│  Bronze ──► Silver ──► Quality Gate ──► Gold                     │
+│  (raw)     (typed,      (fail if >1%    (1 row/utility)          │
+│            deduped,      quarantined)                            │
+│            quarantine)                                           │
+│                                                                  │
+│  Engines: DuckDB (single machine) · PySpark (EMR/Databricks)    │
+│  Orchestration: Prefect · Apache Airflow (8-task DAG)           │
+│  Transformations: dbt models (Silver + Gold)                    │
+└──────────────────────────┬───────────────────────────────────────┘
+                           │
+          ┌────────────────┼──────────────┬──────────────┐
+          ▼                ▼              ▼              ▼
+     Amazon S3          FastAPI        Gradio          SHAP
+     + Athena           /predict       Dashboard       Explainability
+     (Parquet,          /health        (HF Spaces)     (per-utility
+      partitioned,       /docs                          risk drivers)
+      verified)
 ```
 
 ---
@@ -110,8 +115,11 @@ Initial models returned ROC-AUC = 1.0 — a clear signal of leakage.
 | Layer | Tools |
 |---|---|
 | Data pipeline | Python · DuckDB · Pandas · NumPy |
-| Orchestration | Prefect (tasks, retries, quality gate, scheduling) |
+| Distributed ETL | PySpark (Bronze → Silver on EMR / Databricks) |
+| Orchestration | Prefect · Apache Airflow (8-task DAG, exponential backoff) |
+| Transformations | dbt (DuckDB adapter) — Silver + Gold models |
 | ML | Scikit-learn · XGBoost · LightGBM · MLflow (28 experiments) |
+| Explainability | SHAP — per-utility top drivers, beeswarm + summary plots |
 | Cloud | AWS S3 · AWS Athena · boto3 |
 | API | FastAPI · Pydantic · Uvicorn |
 | Dashboard | Gradio · Folium · Plotly |
@@ -157,12 +165,24 @@ docker run -p 8000:8000 power-outage-risk
 Power-Outage-Risk-Pipeline/
 ├── src/
 │   ├── medallion.py        Bronze → Silver → Gold (DuckDB SQL)
+│   ├── medallion_spark.py  Bronze → Silver in PySpark (EMR / Databricks)
 │   ├── flows.py            Prefect orchestration: quality gate, retries, S3
 │   ├── s3_publish.py       S3 upload + Athena DDL generation
 │   ├── features.py         Feature engineering (46 features)
 │   ├── train.py            28 MLflow experiments
+│   ├── explain.py          SHAP explainability: summary, beeswarm, per-utility JSON
 │   ├── preprocess.py       Original pandas pipeline stage
 │   └── utils.py            Shared helpers
+├── airflow/
+│   └── dags/
+│       └── power_outage_pipeline.py  8-task Airflow DAG (daily, exponential backoff)
+├── dbt_project/
+│   ├── models/silver/stg_outage_events.sql
+│   ├── models/gold/utility_risk_summary.sql
+│   ├── models/gold/state_risk_summary.sql
+│   ├── dbt_project.yml
+│   └── profiles.yml
+├── queries/                6 SQL queries (DuckDB) — high risk, state summary, NERC, economic
 ├── api/
 │   └── main.py             FastAPI /predict /health /docs
 ├── dashboard/
@@ -170,9 +190,13 @@ Power-Outage-Risk-Pipeline/
 ├── scripts/
 │   ├── aws_check.py        End-to-end S3 + Athena verification
 │   └── upload_to_s3.py     Standalone S3 upload for existing outputs
+├── outputs/
+│   ├── models/best_model.pkl
+│   └── shap/               shap_summary.png, shap_beeswarm.png, shap_report.csv, top_drivers.json
 ├── tests/                  21 tests: utils, medallion, flows, S3
 ├── docs/
 │   ├── aws_run.md          AWS run evidence (Athena PASS)
+│   ├── business_requirements.md  Full BRD — stakeholders, FR-01 to FR-21, acceptance criteria
 │   └── images/             Screenshots
 ├── .github/workflows/ci.yml  GitHub Actions CI
 ├── Dockerfile
