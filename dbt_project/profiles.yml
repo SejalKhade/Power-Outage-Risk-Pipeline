@@ -1,0 +1,7 @@
+power_outage_risk:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/.work.duckdb"
+      threads: 4

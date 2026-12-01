@@ -1,0 +1,4688 @@
+[
+  {
+    "utility": "Ajo Improvement Co",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "PowerSouth Energy Cooperative",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Alabama Power Co",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Alameda Municipal Power",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7324,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Alaska Electric Light & Power Co.",
+    "state": "AK",
+    "risk_category": "High Risk",
+    "risk_score": 0.9049,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Alaska Power and Telephone Co",
+    "state": "AK",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Alaska Village Elec Coop, Inc",
+    "state": "AK",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Albertville Municipal Utilities Board",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Anaheim - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7077,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Andalusia",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Arab Electric Coop Inc",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Arizona Electric Pwr Coop Inc",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Arizona Power Authority",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Arizona Public Service Co",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7746,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Arkansas Electric Coop Corp",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Entergy Arkansas LLC",
+    "state": "AR",
+    "risk_category": "High Risk",
+    "risk_score": 0.9085,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Arkansas Valley Elec Coop Corp",
+    "state": "AR",
+    "risk_category": "High Risk",
+    "risk_score": 0.9824,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Athens - (AL)",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Azusa",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Baldwin County El Member Corp",
+    "state": "AL",
+    "risk_category": "High Risk",
+    "risk_score": 0.8486,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Benton - (AR)",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Bentonville - (AR)",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Bessemer Utilities",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Black Warrior Elec Member Corp",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Burbank Water and Power",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "C & L Electric Coop Corp",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Carroll Electric Coop Corp - (AR)",
+    "state": "AR",
+    "risk_category": "High Risk",
+    "risk_score": 0.9965,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Central Alabama Electric Coop",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.6338,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "California Dept. of Water Resources",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Cherokee Electric Coop - (AL)",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Chugach Electric Assn Inc",
+    "state": "AK",
+    "risk_category": "High Risk",
+    "risk_score": 0.8873,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Clarksville Connected Utilities",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Clay County Electric Coop Corp - (AR)",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Colton - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Conway Corporation",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.6866,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Coosa Valley Electric Coop Inc",
+    "state": "AL",
+    "risk_category": "High Risk",
+    "risk_score": 0.9261,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Corona - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Covington Electric Coop, Inc",
+    "state": "AL",
+    "risk_category": "High Risk",
+    "risk_score": 0.8592,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Craighead Electric Coop Corp",
+    "state": "AR",
+    "risk_category": "High Risk",
+    "risk_score": 0.912,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Cullman Power Board",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Cullman Electric Coop, Inc",
+    "state": "AL",
+    "risk_category": "High Risk",
+    "risk_score": 0.8944,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Decatur Utilities",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Dixie Electric Coop - (AL)",
+    "state": "AL",
+    "risk_category": "High Risk",
+    "risk_score": 0.9014,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Dothan - (AL)",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7394,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Electrical Dist No8 Maricopa",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Escondido - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "First Electric Coop Corp",
+    "state": "AR",
+    "risk_category": "High Risk",
+    "risk_score": 0.9296,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Florence - (AL)",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Foley Board of Utilities",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7711,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Fort Payne Improvement Authority",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Franklin Electric Coop - (AL)",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Glendale - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Golden Valley Elec Assn Inc",
+    "state": "AK",
+    "risk_category": "High Risk",
+    "risk_score": 0.9648,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Guntersville Electric Board",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Hartselle",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Hope - (AR)",
+    "state": "AR",
+    "risk_category": "High Risk",
+    "risk_score": 0.8345,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Huntsville - (AL)",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Joe Wheeler Elec Member Corp",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City Water and Light Plant",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Ketchikan Public Utilities",
+    "state": "AK",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Kodiak Electric Assn Inc",
+    "state": "AK",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Kotzebue Electric Assn Inc",
+    "state": "AK",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Lodi - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.6655,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Marshall-De Kalb Electric Coop",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Matanuska Electric Assn Inc",
+    "state": "AK",
+    "risk_category": "High Risk",
+    "risk_score": 0.9155,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Mesa - (AZ)",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7746,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Mississippi County Electric Co",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Morenci Water and Electric",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Muscle Shoals",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Navajo Tribal Utility Authority",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Navopache Electric Coop, Inc",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "North Alabama Electric Coop",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "North Arkansas Elec Coop, Inc",
+    "state": "AR",
+    "risk_category": "High Risk",
+    "risk_score": 0.9824,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of North Little Rock - (AR)",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Opelika - (AL)",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Ouachita Electric Coop Corp",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Ozarks Electric Coop Corp - (AR)",
+    "state": "AR",
+    "risk_category": "High Risk",
+    "risk_score": 0.8486,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Palo Alto - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7852,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Paragould Municipal Utilities",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Pasadena - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.6901,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Pea River Electric Coop",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Petit Jean Electric Coop Corp",
+    "state": "AR",
+    "risk_category": "High Risk",
+    "risk_score": 0.8627,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Electrical Dist No2 Pinal County",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7254,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Redding - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.6655,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Riverside - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7359,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Roseville - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Russellville - (AL)",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Salt River Project",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7535,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City & County of San Francisco",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Sand Mountain Electric Coop",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Santa Clara - (CA)",
+    "state": "CA",
+    "risk_category": "High Risk",
+    "risk_score": 0.8275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Scottsboro - (AL)",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Calpine Energy Solutions, LLC",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Sheffield Utilities",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Siloam Springs - (AR)",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.6549,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "South Alabama Elec Coop, Inc",
+    "state": "AL",
+    "risk_category": "High Risk",
+    "risk_score": 0.919,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "South Central Ark El Coop, Inc",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Bear Valley Electric Service",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7711,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Southern Electric Gen Co",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Southern Pine Elec Coop, Inc",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Southwest Arkansas E C C",
+    "state": "AR",
+    "risk_category": "High Risk",
+    "risk_score": 0.9401,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Shasta Lake - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7394,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Tallapoosa River Elec Coop Inc",
+    "state": "AL",
+    "risk_category": "High Risk",
+    "risk_score": 0.9401,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Sulphur Springs Valley E C Inc",
+    "state": "AZ",
+    "risk_category": "High Risk",
+    "risk_score": 0.8169,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Tarrant",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Trico Electric Cooperative Inc",
+    "state": "AZ",
+    "risk_category": "High Risk",
+    "risk_score": 0.8134,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Troy - (AL)",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "TDX North Slope Generating Co",
+    "state": "AK",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Tuscumbia",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Homer Electric Assn Inc",
+    "state": "AK",
+    "risk_category": "High Risk",
+    "risk_score": 0.9683,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "USBIA-San Carlos Project",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "UNS Electric, Inc",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.7394,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Vernon",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of West Memphis - (AR)",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Wiregrass Electric Coop, Inc",
+    "state": "AL",
+    "risk_category": "High Risk",
+    "risk_score": 0.8521,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Woodruff Electric Coop Corp",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.6831,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "3 Phases Renewables Inc",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Mohave Electric Cooperative, Inc.",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.5845,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Tucson Electric Power Co",
+    "state": "AZ",
+    "risk_category": "High Risk",
+    "risk_score": 0.7887,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Ak-Chin Electric Utility Authority",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Electrical Dist No3 Pinal County",
+    "state": "AZ",
+    "risk_category": "High Risk",
+    "risk_score": 0.8169,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Clarke-Washington E M C",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Courtland",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Alabama Municipal Elec Authority",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Alaska Electric & Energy Coop",
+    "state": "AK",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Texas Retail Energy, LLC",
+    "state": "AR",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2437,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2124,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1721,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1022,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Moreno Valley - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.6866,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "City of Cerritos - (CA)",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Southeast Alaska Power Agency",
+    "state": "AK",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.3447,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.2962,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2532,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": -0.1318,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "CleanPowerSF",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Apple Valley Choice Energy",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Current Power & Gas Inc.",
+    "state": "AZ",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Central Coast Community Energy",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Ava Community Energy",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Clean Power Alliance of Southern Califor",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Commercial Energy of California",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Desert Community Energy",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Clean Energy Alliance",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "LE Energy",
+    "state": "AL",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": 0.2288,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": -0.2268,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": -0.1906,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": 0.1092,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.0926,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Energy for Palmdale's Independent Choice",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.3188,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.295,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1646,
+        "direction": "decreases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Gila River Indian Utility Authority (GRICUA)",
+    "state": "AZ",
+    "risk_category": "High Risk",
+    "risk_score": 0.9577,
+    "top_drivers": [
+      {
+        "feature": "Direct Deaths",
+        "shap_value": -0.9452,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Indirect Deaths",
+        "shap_value": 0.7723,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Human Impact Score",
+        "shap_value": -0.4213,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": 0.2654,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": 0.1936,
+        "direction": "increases risk"
+      }
+    ]
+  },
+  {
+    "utility": "Eastside Power Authority",
+    "state": "CA",
+    "risk_category": "Medium Risk",
+    "risk_score": 0.3275,
+    "top_drivers": [
+      {
+        "feature": "Storm Magnitude",
+        "shap_value": -0.3529,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Storm Event Count",
+        "shap_value": -0.34,
+        "direction": "decreases risk"
+      },
+      {
+        "feature": "Log Storm Damage",
+        "shap_value": 0.2952,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Direct Injuries",
+        "shap_value": 0.2291,
+        "direction": "increases risk"
+      },
+      {
+        "feature": "Indirect Injuries",
+        "shap_value": -0.1724,
+        "direction": "decreases risk"
+      }
+    ]
+  }
+]

@@ -182,6 +182,77 @@ Power-Outage-Risk-Pipeline/
 
 ---
 
+## Explainability — SHAP Feature Importance
+
+`src/explain.py` explains *why* the model classifies a utility as High Risk using SHAP values.
+
+```bash
+python -m src.explain
+# Outputs: outputs/shap/shap_summary.png, shap_beeswarm.png, shap_report.csv, top_drivers.json
+```
+
+**Top global risk drivers (from the trained model):**
+
+| Feature | Mean |SHAP| | Direction |
+|---|---|---|
+| Direct Deaths | 0.308 | Higher → more risk |
+| Log Storm Damage | 0.227 | Higher → more risk |
+| Storm Magnitude | 0.179 | Higher → more risk |
+| Storm Event Count | 0.166 | Higher → more risk |
+
+The `outputs/shap/top_drivers.json` file contains per-utility explanations — each utility's top 5 risk drivers with direction and magnitude. This answers the DA/BA question: *"Why is this utility flagged?"*
+
+---
+
+## Distributed Processing — PySpark
+
+`src/medallion_spark.py` reimplements the Bronze → Silver stage in PySpark for cluster/cloud environments (AWS EMR, Databricks). Same cleaning rules as the DuckDB pipeline.
+
+```bash
+python -m src.medallion_spark --raw data/raw/merged_utility_storm_2024.csv
+# or: spark-submit src/medallion_spark.py --raw ...
+```
+
+| Engine | Use when | Runtime (3.4M rows) |
+|---|---|---|
+| DuckDB (`medallion.py`) | Single machine, < 50 GB | ~90 seconds |
+| PySpark (`medallion_spark.py`) | Cluster / EMR / Databricks, > 50 GB | Scales horizontally |
+
+---
+
+## Orchestration — Airflow DAG
+
+`airflow/dags/power_outage_pipeline.py` provides an Apache Airflow DAG that mirrors the Prefect flow — for teams whose infrastructure runs Airflow.
+
+```
+validate_source → land_bronze → build_silver → quality_gate → build_gold → run_dbt → publish_s3 → notify
+```
+
+- Schedule: daily at 06:00 UTC
+- Retries: 2 per task with exponential backoff
+- Quality gate fails the DAG before Gold is built if > 1% quarantined
+- S3 publish task retries 3 times (10s → 30s → 60s backoff)
+
+---
+
+## Transformations — dbt
+
+`dbt_project/` contains dbt models (DuckDB adapter) for the Silver and Gold layers:
+
+| Model | Layer | Description |
+|---|---|---|
+| `stg_outage_events` | Silver | Validated, typed, deduplicated events for 50 US states |
+| `utility_risk_summary` | Gold | One row per utility — risk scores, economic impact, storm exposure |
+| `state_risk_summary` | Gold | State-level aggregation for regulatory reporting |
+
+```bash
+cd dbt_project
+dbt run --profiles-dir . --target dev
+dbt test --profiles-dir . --target dev
+```
+
+---
+
 ## SQL Analysis Queries
 
 Six business-focused queries in [`queries/`](queries/) covering the core analytical questions:

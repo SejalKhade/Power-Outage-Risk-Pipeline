@@ -31,6 +31,12 @@ reportlab==4.2.5
 # Optimization
 pulp==2.9.0
 
+# Explainability
+shap>=0.44.0             # SHAP values for model explainability (src/explain.py)
+
+# Distributed processing (optional — for large-scale runs)
+pyspark>=3.5.0           # PySpark Bronze→Silver pipeline (src/medallion_spark.py)
+
 # Utilities
 python-dotenv==1.0.1
 requests==2.32.3
