@@ -182,6 +182,29 @@ Power-Outage-Risk-Pipeline/
 
 ---
 
+## SQL Analysis Queries
+
+Six business-focused queries in [`queries/`](queries/) covering the core analytical questions:
+
+| Query | Business Question |
+|---|---|
+| [01_high_risk_utilities.sql](queries/01_high_risk_utilities.sql) | Which utilities are highest risk and what is their economic impact? |
+| [02_state_risk_summary.sql](queries/02_state_risk_summary.sql) | Which states have the worst outage reliability? |
+| [03_storm_impact_analysis.sql](queries/03_storm_impact_analysis.sql) | Does storm exposure predict outage risk? |
+| [04_nerc_regional_benchmark.sql](queries/04_nerc_regional_benchmark.sql) | How does each NERC region compare vs the national average? |
+| [05_ownership_risk_profile.sql](queries/05_ownership_risk_profile.sql) | Which ownership types carry the most reliability risk? |
+| [06_economic_impact_top_utilities.sql](queries/06_economic_impact_top_utilities.sql) | Which utilities drive the most economic loss? |
+
+Run any query with DuckDB: `duckdb -c ".read queries/01_high_risk_utilities.sql"`
+
+---
+
+## Business Requirements Document
+
+Full BRD available at [`docs/business_requirements.md`](docs/business_requirements.md) — covers stakeholders, functional requirements, acceptance criteria, and future roadmap.
+
+---
+
 ## Data Sources
 
 | Source | Description |
