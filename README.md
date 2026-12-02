@@ -143,8 +143,23 @@ python -m src.flows --raw data/raw/merged_utility_storm_2024.csv
 # Publish to S3
 python -m src.flows --raw data/raw/merged_utility_storm_2024.csv --s3-bucket my-bucket
 
-# Train ML models (28 experiments)
+# PySpark Bronze → Silver (cluster / EMR scale)
+python -m src.medallion_spark --raw data/raw/merged_utility_storm_2024.csv
+# or: spark-submit src/medallion_spark.py --raw data/raw/merged_utility_storm_2024.csv
+
+# Train ML models (28 experiments, MLflow tracked)
 python -m src.train
+
+# SHAP explainability (generates outputs/shap/)
+python -m src.explain
+
+# dbt transformations (Silver + Gold models)
+cd dbt_project && dbt run --profiles-dir . --target dev
+cd dbt_project && dbt test --profiles-dir . --target dev
+
+# Apache Airflow (requires: pip install apache-airflow)
+airflow standalone                                      # start UI at localhost:8080
+airflow dags trigger power_outage_risk_pipeline         # manual trigger
 
 # REST API
 uvicorn api.main:app --reload        # → http://localhost:8000/docs
@@ -156,6 +171,34 @@ python dashboard/app_gradio.py       # → http://localhost:7860
 docker build -t power-outage-risk .
 docker run -p 8000:8000 power-outage-risk
 ```
+
+---
+
+## Testing & CI
+
+```bash
+# Run the full test suite (21 tests)
+pytest tests/ -v
+
+# Run with coverage
+pytest tests/ -v --tb=short
+```
+
+**What the tests cover:**
+
+| Test file | What it verifies |
+|---|---|
+| `tests/test_utils.py` | `safe_num` parsing, damage string conversion (`$1.5M` → 1,500,000, `$2B` → 2,000,000,000, empty → 0) |
+| `tests/test_medallion.py` | Bronze → Silver → Gold row-count identity (`bronze == silver + quarantined + duplicates`), quarantine logic, schema coercion, manifest JSON |
+| `tests/test_flows_s3.py` | Prefect flow end-to-end with mocked S3 (moto) — no AWS account needed; verifies S3 object count and manifest |
+
+**GitHub Actions CI** runs on every push and pull request to `main`:
+1. Install dependencies
+2. Verify all pipeline files exist
+3. Confirm API + src imports are clean
+4. `pytest tests/ -v`
+
+The S3 tests use **moto** (AWS mock library) — the full upload/verify flow runs in CI without real AWS credentials.
 
 ---
 
