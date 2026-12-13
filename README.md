@@ -126,6 +126,22 @@ ValidateSource → LandBronze → BuildSilver → QualityGate → BuildGold → 
 - dbt triggered via dbt Cloud REST API
 - Completion webhook posts to Azure Monitor / Logic Apps
 
+### Microsoft Fabric — Lakehouse Shortcut → Warehouse → Power BI
+
+`azure/fabric/README_fabric.md` documents the final analytics layer:
+
+- **Lakehouse shortcut** points directly at the ADLS Gen2 Delta Lake Gold tables — no data copy, no duplicate storage
+- **DirectLake mode** — Power BI reads Parquet files directly from ADLS; no Import-mode refresh needed
+- **Fabric Warehouse SQL views** enforce a clean schema boundary between raw Delta files and BI consumers
+- **Power BI semantic model** — 6 DAX measures, 10 recommended visuals (map, bar, donut, scatter, slicers)
+
+Full Azure stack:
+```
+Raw CSV → ADF → ADLS Gen2 (Parquet) → Databricks (Delta Lake) → Fabric Lakehouse → Fabric Warehouse → Power BI
+```
+
+See [`azure/fabric/README_fabric.md`](azure/fabric/README_fabric.md) for step-by-step setup, SQL view definitions, and DAX measures.
+
 ```bash
 # Publish to Azure Data Lake Storage Gen2
 export ADLS_ACCOUNT_NAME=myadlsaccount
@@ -149,7 +165,7 @@ python -m src.adls_publish --data-dir data --batch-id <id> --synapse-ddl
 | ML | Scikit-learn · XGBoost · LightGBM · MLflow (28 experiments) |
 | Explainability | SHAP — per-utility top drivers, beeswarm + summary plots |
 | Cloud (AWS) | AWS S3 · AWS Athena · boto3 |
-| Cloud (Azure) | ADLS Gen2 · Azure Data Factory · Azure Databricks · Synapse Analytics |
+| Cloud (Azure) | ADLS Gen2 · Azure Data Factory · Azure Databricks · Microsoft Fabric · Power BI |
 | API | FastAPI · Pydantic · Uvicorn |
 | Dashboard | Gradio · Folium · Plotly |
 | DevOps | Docker · GitHub Actions CI · Hugging Face Spaces |
@@ -260,8 +276,10 @@ Power-Outage-Risk-Pipeline/
 │   ├── dbt_project.yml
 │   └── profiles.yml
 ├── azure/
-│   └── adf/
-│       └── pipeline.json   ARM-deployable ADF pipeline (8 activities, mirrors Airflow DAG)
+│   ├── adf/
+│   │   └── pipeline.json        ARM-deployable ADF pipeline (8 activities, mirrors Airflow DAG)
+│   └── fabric/
+│       └── README_fabric.md     Fabric Lakehouse shortcut → Warehouse views → Power BI semantic model
 ├── queries/                6 SQL queries (DuckDB) — high risk, state summary, NERC, economic
 ├── api/
 │   └── main.py             FastAPI /predict /health /docs
