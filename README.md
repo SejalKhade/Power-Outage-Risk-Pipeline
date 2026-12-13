@@ -108,6 +108,34 @@ Initial models returned ROC-AUC = 1.0 — a clear signal of leakage.
 - Each upload size-verified post-transfer
 - Row counts verified in Athena against the local manifest — **[PASS](docs/aws_run.md)**
 
+### Azure Data Lake Storage Gen2 + Azure Data Factory
+`src/adls_publish.py` mirrors the S3 publisher for Azure environments:
+- Uploads Bronze / Silver / Gold / manifest to ADLS Gen2 at the same Hive-partitioned layout (`batch_id=<id>/`)
+- Columns sanitized to snake_case with Synapse Analytics–compatible types
+- Each blob size-verified post-transfer; generates `CREATE EXTERNAL TABLE` DDL for Synapse serverless SQL pool
+- Credentials resolved via `DefaultAzureCredential` (service principal → Managed Identity → `az login`) — no hardcoded keys
+
+`azure/adf/pipeline.json` is an ARM-deployable Azure Data Factory pipeline with 8 activities mirroring the Airflow DAG:
+
+```
+ValidateSource → LandBronze → BuildSilver → QualityGate → BuildGold → RunDbtTransforms → PublishToADLS → NotifyCompletion
+```
+
+- Bronze ingested via ADF Copy activity; Silver and Gold computed in Azure Databricks notebooks
+- Quality gate fails the pipeline before Gold is built if > 1% quarantined
+- dbt triggered via dbt Cloud REST API
+- Completion webhook posts to Azure Monitor / Logic Apps
+
+```bash
+# Publish to Azure Data Lake Storage Gen2
+export ADLS_ACCOUNT_NAME=myadlsaccount
+export ADLS_CONTAINER=power-outage
+python -m src.adls_publish --data-dir data --batch-id <id>
+
+# With Synapse DDL output
+python -m src.adls_publish --data-dir data --batch-id <id> --synapse-ddl
+```
+
 ---
 
 ## Tech Stack
@@ -120,7 +148,8 @@ Initial models returned ROC-AUC = 1.0 — a clear signal of leakage.
 | Transformations | dbt (DuckDB adapter) — Silver + Gold models |
 | ML | Scikit-learn · XGBoost · LightGBM · MLflow (28 experiments) |
 | Explainability | SHAP — per-utility top drivers, beeswarm + summary plots |
-| Cloud | AWS S3 · AWS Athena · boto3 |
+| Cloud (AWS) | AWS S3 · AWS Athena · boto3 |
+| Cloud (Azure) | ADLS Gen2 · Azure Data Factory · Azure Databricks · Synapse Analytics |
 | API | FastAPI · Pydantic · Uvicorn |
 | Dashboard | Gradio · Folium · Plotly |
 | DevOps | Docker · GitHub Actions CI · Hugging Face Spaces |
@@ -142,6 +171,11 @@ python -m src.flows --raw data/raw/merged_utility_storm_2024.csv
 
 # Publish to S3
 python -m src.flows --raw data/raw/merged_utility_storm_2024.csv --s3-bucket my-bucket
+
+# Publish to Azure Data Lake Storage Gen2
+export ADLS_ACCOUNT_NAME=myadlsaccount   # or set ADLS_ACCOUNT_KEY / AZURE_STORAGE_CONNECTION_STRING
+export ADLS_CONTAINER=power-outage
+python -m src.adls_publish --data-dir data --batch-id <id> --synapse-ddl
 
 # PySpark Bronze → Silver (cluster / EMR scale)
 python -m src.medallion_spark --raw data/raw/merged_utility_storm_2024.csv
@@ -225,6 +259,9 @@ Power-Outage-Risk-Pipeline/
 │   ├── models/gold/state_risk_summary.sql
 │   ├── dbt_project.yml
 │   └── profiles.yml
+├── azure/
+│   └── adf/
+│       └── pipeline.json   ARM-deployable ADF pipeline (8 activities, mirrors Airflow DAG)
 ├── queries/                6 SQL queries (DuckDB) — high risk, state summary, NERC, economic
 ├── api/
 │   └── main.py             FastAPI /predict /health /docs

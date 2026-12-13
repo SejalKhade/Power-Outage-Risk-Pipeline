@@ -37,6 +37,10 @@ shap>=0.44.0             # SHAP values for model explainability (src/explain.py)
 # Distributed processing (optional — for large-scale runs)
 pyspark>=3.5.0           # PySpark Bronze→Silver pipeline (src/medallion_spark.py)
 
+# Azure (optional — for ADLS Gen2 publishing)
+azure-storage-blob>=12.19.0  # ADLS Gen2 upload (src/adls_publish.py)
+azure-identity>=1.15.0       # DefaultAzureCredential chain (SP / MI / CLI)
+
 # Utilities
 python-dotenv==1.0.1
 requests==2.32.3

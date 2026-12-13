@@ -1,0 +1,321 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "resources": [
+    {
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "apiVersion": "2018-06-01",
+      "name": "[concat(parameters('factoryName'), '/PowerOutageRiskPipeline')]",
+      "dependsOn": [
+        "[parameters('factoryName')]"
+      ],
+      "properties": {
+        "description": "Bronze → Silver → Gold medallion pipeline for Power Outage Risk Analysis. Mirrors the Airflow DAG (airflow/dags/power_outage_pipeline.py) for teams whose infrastructure runs on Azure.",
+        "activities": [
+          {
+            "name": "ValidateSource",
+            "description": "Check raw CSV exists in ADLS and log its size",
+            "type": "AzureFunctionActivity",
+            "dependsOn": [],
+            "policy": {
+              "timeout": "0.00:05:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30,
+              "secureOutput": false
+            },
+            "typeProperties": {
+              "functionLinkedService": {
+                "referenceName": "PowerOutageFunctionApp",
+                "type": "LinkedServiceReference"
+              },
+              "functionName": "validate_source",
+              "method": "POST",
+              "body": {
+                "raw_path": "@pipeline().parameters.RawCsvPath",
+                "batch_id": "@pipeline().parameters.BatchId"
+              }
+            }
+          },
+          {
+            "name": "LandBronze",
+            "description": "Copy raw CSV from ADLS to Bronze Parquet partition (append-only)",
+            "type": "Copy",
+            "dependsOn": [
+              {
+                "activity": "ValidateSource",
+                "dependencyConditions": ["Succeeded"]
+              }
+            ],
+            "policy": {
+              "timeout": "0.01:00:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "typeProperties": {
+              "source": {
+                "type": "DelimitedTextSource",
+                "storeSettings": {
+                  "type": "AzureBlobFSReadSettings",
+                  "recursive": false
+                },
+                "formatSettings": {
+                  "type": "DelimitedTextReadSettings"
+                }
+              },
+              "sink": {
+                "type": "ParquetSink",
+                "storeSettings": {
+                  "type": "AzureBlobFSWriteSettings"
+                },
+                "formatSettings": {
+                  "type": "ParquetWriteSettings"
+                }
+              },
+              "enableStaging": false,
+              "translator": {
+                "type": "TabularTranslator",
+                "typeConversion": true
+              }
+            },
+            "inputs": [
+              {
+                "referenceName": "RawCsvDataset",
+                "type": "DatasetReference",
+                "parameters": {
+                  "FilePath": "@pipeline().parameters.RawCsvPath"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "referenceName": "BronzeParquetDataset",
+                "type": "DatasetReference",
+                "parameters": {
+                  "BatchId": "@pipeline().parameters.BatchId"
+                }
+              }
+            ]
+          },
+          {
+            "name": "BuildSilver",
+            "description": "Validate, type-cast, deduplicate → Silver Parquet + quarantine. Runs in Azure Databricks.",
+            "type": "DatabricksNotebook",
+            "dependsOn": [
+              {
+                "activity": "LandBronze",
+                "dependencyConditions": ["Succeeded"]
+              }
+            ],
+            "policy": {
+              "timeout": "0.01:00:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "typeProperties": {
+              "notebookPath": "/PowerOutage/medallion_silver",
+              "baseParameters": {
+                "batch_id": "@pipeline().parameters.BatchId",
+                "adls_account": "@pipeline().parameters.AdlsAccountName",
+                "container": "@pipeline().parameters.AdlsContainer",
+                "prefix": "@pipeline().parameters.Prefix"
+              }
+            },
+            "linkedServiceName": {
+              "referenceName": "AzureDatabricks",
+              "type": "LinkedServiceReference"
+            }
+          },
+          {
+            "name": "QualityGate",
+            "description": "Fail pipeline if quarantine rate > 1%. Reads Silver manifest from ADLS.",
+            "type": "AzureFunctionActivity",
+            "dependsOn": [
+              {
+                "activity": "BuildSilver",
+                "dependencyConditions": ["Succeeded"]
+              }
+            ],
+            "policy": {
+              "timeout": "0.00:05:00",
+              "retry": 0,
+              "retryIntervalInSeconds": 30
+            },
+            "typeProperties": {
+              "functionLinkedService": {
+                "referenceName": "PowerOutageFunctionApp",
+                "type": "LinkedServiceReference"
+              },
+              "functionName": "quality_gate",
+              "method": "POST",
+              "body": {
+                "batch_id": "@pipeline().parameters.BatchId",
+                "max_quarantine_pct": 1.0
+              }
+            }
+          },
+          {
+            "name": "BuildGold",
+            "description": "Aggregate Silver → Gold utility features + risk scores. Runs in Azure Databricks.",
+            "type": "DatabricksNotebook",
+            "dependsOn": [
+              {
+                "activity": "QualityGate",
+                "dependencyConditions": ["Succeeded"]
+              }
+            ],
+            "policy": {
+              "timeout": "0.01:00:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "typeProperties": {
+              "notebookPath": "/PowerOutage/medallion_gold",
+              "baseParameters": {
+                "batch_id": "@pipeline().parameters.BatchId",
+                "adls_account": "@pipeline().parameters.AdlsAccountName",
+                "container": "@pipeline().parameters.AdlsContainer",
+                "prefix": "@pipeline().parameters.Prefix"
+              }
+            },
+            "linkedServiceName": {
+              "referenceName": "AzureDatabricks",
+              "type": "LinkedServiceReference"
+            }
+          },
+          {
+            "name": "RunDbtTransforms",
+            "description": "Run dbt Silver + Gold models via dbt Cloud REST API job trigger",
+            "type": "WebActivity",
+            "dependsOn": [
+              {
+                "activity": "BuildGold",
+                "dependencyConditions": ["Succeeded"]
+              }
+            ],
+            "policy": {
+              "timeout": "0.00:30:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "typeProperties": {
+              "url": "@concat('https://cloud.getdbt.com/api/v2/accounts/', pipeline().parameters.DbtAccountId, '/jobs/', pipeline().parameters.DbtJobId, '/run/')",
+              "method": "POST",
+              "headers": {
+                "Authorization": "@concat('Token ', pipeline().parameters.DbtApiToken)",
+                "Content-Type": "application/json"
+              },
+              "body": {
+                "cause": "@concat('ADF trigger — batch ', pipeline().parameters.BatchId)"
+              }
+            }
+          },
+          {
+            "name": "PublishToADLS",
+            "description": "Confirm all Parquet layers are present in ADLS Gen2 and log sizes",
+            "type": "AzureFunctionActivity",
+            "dependsOn": [
+              {
+                "activity": "RunDbtTransforms",
+                "dependencyConditions": ["Succeeded"]
+              }
+            ],
+            "policy": {
+              "timeout": "0.00:15:00",
+              "retry": 3,
+              "retryIntervalInSeconds": 10
+            },
+            "typeProperties": {
+              "functionLinkedService": {
+                "referenceName": "PowerOutageFunctionApp",
+                "type": "LinkedServiceReference"
+              },
+              "functionName": "verify_adls_publish",
+              "method": "POST",
+              "body": {
+                "batch_id": "@pipeline().parameters.BatchId",
+                "adls_account": "@pipeline().parameters.AdlsAccountName",
+                "container": "@pipeline().parameters.AdlsContainer",
+                "prefix": "@pipeline().parameters.Prefix"
+              }
+            }
+          },
+          {
+            "name": "NotifyCompletion",
+            "description": "Send pipeline summary to Azure Monitor / Logic Apps webhook",
+            "type": "WebActivity",
+            "dependsOn": [
+              {
+                "activity": "PublishToADLS",
+                "dependencyConditions": ["Succeeded"]
+              }
+            ],
+            "policy": {
+              "timeout": "0.00:02:00",
+              "retry": 1,
+              "retryIntervalInSeconds": 10
+            },
+            "typeProperties": {
+              "url": "@pipeline().parameters.NotificationWebhookUrl",
+              "method": "POST",
+              "headers": {
+                "Content-Type": "application/json"
+              },
+              "body": {
+                "pipeline": "PowerOutageRiskPipeline",
+                "status": "Succeeded",
+                "batch_id": "@pipeline().parameters.BatchId",
+                "run_id": "@pipeline().RunId",
+                "triggered_at": "@pipeline().TriggerTime"
+              }
+            }
+          }
+        ],
+        "parameters": {
+          "BatchId": {
+            "type": "string",
+            "defaultValue": ""
+          },
+          "RawCsvPath": {
+            "type": "string",
+            "defaultValue": "raw/merged_utility_storm_2024.csv"
+          },
+          "AdlsAccountName": {
+            "type": "string",
+            "defaultValue": ""
+          },
+          "AdlsContainer": {
+            "type": "string",
+            "defaultValue": "power-outage"
+          },
+          "Prefix": {
+            "type": "string",
+            "defaultValue": "power-outage"
+          },
+          "DbtAccountId": {
+            "type": "string",
+            "defaultValue": ""
+          },
+          "DbtJobId": {
+            "type": "string",
+            "defaultValue": ""
+          },
+          "DbtApiToken": {
+            "type": "securestring",
+            "defaultValue": ""
+          },
+          "NotificationWebhookUrl": {
+            "type": "string",
+            "defaultValue": ""
+          }
+        },
+        "annotations": ["data-engineering", "medallion", "power-outage", "azure"],
+        "concurrency": 1
+      }
+    }
+  ],
+  "parameters": {
+    "factoryName": {
+      "type": "string"
+    }
+  }
+}
