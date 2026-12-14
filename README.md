@@ -35,6 +35,7 @@
 | Final model ROC-AUC | **0.667** (leakage-corrected from 1.0) |
 | Estimated annual economic loss | **$74.5B** |
 | AWS Athena row-count check | **PASS** — manifest matches Athena exactly ([evidence](docs/aws_run.md)) |
+| Use case | Utility risk scores support PPA counterparty evaluation — a utility with elevated SAIDI/SAIFI risk introduces delivery uncertainty for long-term energy contracts |
 
 ---
 
