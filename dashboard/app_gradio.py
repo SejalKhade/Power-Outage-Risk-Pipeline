@@ -2,7 +2,7 @@
 Power Outage Risk Dashboard
 Sejal Khade | MS Data Science, UT Arlington
 EIA-861 + NOAA Storm Events 2024 | 1,677 utilities
-Maps: Folium (real interactive OpenStreetMap) — no plotly geo bugs
+Maps: Folium (Esri dark-gray tiles) — no plotly geo bugs
 Charts: Plotly (choropleth, bar, violin, radar, heatmap, bubble)
 """
 import warnings; warnings.filterwarnings("ignore")
@@ -28,25 +28,30 @@ RC_F = {"High Risk":"red",    "Medium Risk":"orange", "Low Risk":"green"}
 HP   = ["#66C2A5","#FC8D62","#8DA0CB","#E78AC3",
         "#A6D854","#FFD92F","#E5C494","#B3B3B3",
         "#1F78B4","#33A02C","#E31A1C","#FF7F00"]
+# EIA-861 has no coordinates, so each utility is placed at a random point inside a
+# box that sits fully within its state: (centre_lat, centre_lon, half_lat, half_lon).
 CENTS = {
-    "AL":(32.81,-86.79),"AK":(61.37,-152.40),"AZ":(33.73,-111.43),
-    "AR":(34.97,-92.37),"CA":(36.12,-119.68),"CO":(39.06,-105.31),
-    "CT":(41.60,-72.76),"DE":(39.32,-75.51),"FL":(27.77,-81.69),
-    "GA":(33.04,-83.64),"HI":(21.09,-157.50),"ID":(44.24,-114.48),
-    "IL":(40.35,-88.99),"IN":(39.85,-86.26),"IA":(42.01,-93.21),
-    "KS":(38.53,-96.73),"KY":(37.67,-84.67),"LA":(31.17,-91.87),
-    "ME":(44.69,-69.38),"MD":(39.06,-76.80),"MA":(42.23,-71.53),
-    "MI":(43.33,-84.54),"MN":(45.69,-93.90),"MS":(32.74,-89.68),
-    "MO":(38.46,-92.29),"MT":(46.92,-110.45),"NE":(41.13,-98.27),
-    "NV":(38.31,-117.06),"NH":(43.45,-71.56),"NJ":(40.30,-74.52),
-    "NM":(34.84,-106.25),"NY":(42.17,-74.95),"NC":(35.63,-79.81),
-    "ND":(47.53,-99.78),"OH":(40.39,-82.76),"OK":(35.57,-96.93),
-    "OR":(44.57,-122.07),"PA":(40.59,-77.21),"RI":(41.68,-71.51),
-    "SC":(33.86,-80.95),"SD":(44.30,-99.44),"TN":(35.75,-86.69),
-    "TX":(31.05,-97.56),"UT":(40.15,-111.86),"VT":(44.05,-72.71),
-    "VA":(37.77,-78.17),"WA":(47.40,-121.49),"WV":(38.49,-80.95),
-    "WI":(44.27,-89.62),"WY":(42.76,-107.30),
+    "AK":(60.76,-158.55,1.5,2.0),"AL":(32.43,-86.84,1.36,1.36),"AR":(35.04,-92.77,1.4,1.4),
+    "AZ":(33.94,-111.92,1.5,2.0),"CA":(40.41,-121.82,1.5,1.5),"CO":(38.67,-107.0,1.5,2.0),
+    "CT":(41.7,-72.66,0.27,0.8),"DE":(38.87,-75.55,0.35,0.09),"FL":(27.58,-81.32,1.15,0.58),
+    "GA":(32.11,-83.45,1.36,1.36),"HI":(19.6,-155.49,0.24,0.36),"IA":(42.07,-93.65,1.39,2.0),
+    "ID":(43.19,-113.63,1.15,2.0),"IL":(40.43,-89.01,1.27,1.27),"IN":(40.1,-86.17,1.23,1.23),
+    "KS":(38.5,-99.87,1.46,2.0),"KY":(37.27,-85.11,0.56,1.69),"LA":(31.34,-92.57,1.47,0.73),
+    "MA":(42.36,-72.17,0.27,1.09),"MD":(39.4,-76.92,0.29,0.43),"ME":(45.62,-68.87,1.03,1.03),
+    "MI":(42.9,-85.1,1.07,1.07),"MN":(46.92,-95.0,1.5,1.5),"MO":(37.93,-92.71,1.24,1.86),
+    "MS":(32.6,-89.74,1.21,1.21),"MT":(47.27,-112.03,1.5,2.0),"NC":(35.66,-78.6,0.81,1.62),
+    "ND":(47.47,-99.38,1.49,2.0),"NE":(41.38,-99.71,1.34,2.0),"NH":(43.57,-71.56,0.74,0.37),
+    "NJ":(40.29,-74.54,0.77,0.19),"NM":(33.7,-106.77,1.5,2.0),"NV":(40.24,-117.51,1.5,2.0),
+    "NY":(43.15,-74.72,1.11,1.11),"OH":(40.34,-83.02,0.87,1.74),"OK":(35.6,-96.95,1.35,2.0),
+    "OR":(43.6,-121.84,1.5,2.0),"PA":(40.88,-78.33,1.08,2.0),"RI":(41.73,-71.62,0.24,0.12),
+    "SC":(33.88,-80.57,0.72,1.08),"SD":(44.5,-101.82,1.39,2.0),"TN":(35.76,-87.35,0.7,2.0),
+    "TX":(31.64,-100.63,1.5,2.0),"UT":(38.68,-111.96,1.5,2.0),"VA":(37.4,-78.41,0.74,1.48),
+    "VT":(43.87,-72.93,1.09,0.27),"WA":(47.56,-120.17,1.4,2.0),"WI":(44.18,-89.48,1.4,1.4),
+    "WV":(38.49,-80.98,0.7,0.7),"WY":(42.67,-108.99,1.5,2.0),
 }
+MAP_NOTE = ("Dot positions are approximate — each utility is placed at a random point inside its "
+            "state (EIA-861 has no utility coordinates), so read the maps at state level, not "
+            "street level. Alaska and Hawaii are off-screen; pan to see them.")
 
 # ── Helpers ────────────────────────────────────────────────────────
 def ef(msg=""):
@@ -110,8 +115,9 @@ def load():
               "risk_category","high_risk","weather_event_count","total_damage_usd","human_impact_score"]:
         if c not in df.columns: df[c]=0
     np.random.seed(0)
-    df["lat"]=df["State"].map(lambda s:CENTS.get(s,(39.5,-98.35))[0])+np.random.uniform(-1.5,1.5,len(df))
-    df["lon"]=df["State"].map(lambda s:CENTS.get(s,(39.5,-98.35))[1])+np.random.uniform(-2.0,2.0,len(df))
+    box=df["State"].map(lambda st:CENTS.get(st,(39.5,-98.35,1.5,2.0)))
+    df["lat"]=[b[0]+b[2]*np.random.uniform(-1,1) for b in box]
+    df["lon"]=[b[1]+b[3]*np.random.uniform(-1,1) for b in box]
     return df
 
 DF    = load()
@@ -189,7 +195,7 @@ def findings_html(df):
 
 # ── FOLIUM MAP 1 — Scatter ─────────────────────────────────────────
 def folium_scatter(df):
-    """Real interactive map using Folium + OpenStreetMap tiles."""
+    """Interactive Folium map on Esri dark-gray tiles."""
     try:
         m = folium.Map(location=[39.5,-98.35], zoom_start=4,
                        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
@@ -239,7 +245,6 @@ def folium_scatter(df):
           <div style="font-weight:700;margin-bottom:5px;">⚡ Risk Tier</div>
           <div><span style="color:#E74C3C;font-size:15px;">●</span> High Risk</div>
           <div><span style="color:#F39C12;font-size:15px;">●</span> Medium Risk</div>
-          <div><span style="color:#27AE60;font-size:15px;">●</span> Low Risk</div>
           <div style="color:#888;font-size:9px;margin-top:4px;">Dot size = SAIDI severity<br>Click dot for details</div>
         </div>"""))
         return m._repr_html_()
@@ -253,7 +258,7 @@ def folium_clusters(df, k=6):
         k = max(2, min(int(k), len(df)-1))
         d = df.copy()
         SC2l = SC2 if SC2 in d.columns else SC
-        fcols = [c for c in [SC,SC2l,"weather_event_count","total_damage_usd","lat","lon"]
+        fcols = [c for c in [SC,SC2l,"weather_event_count","total_damage_usd"]
                  if c in d.columns]
         X = StandardScaler().fit_transform(d[fcols].fillna(0))
         d["cl"] = KMeans(n_clusters=k,random_state=42,n_init=3).fit_predict(X)
@@ -600,8 +605,11 @@ def build():
                         choro_out=gr.Plot(show_label=False)
                     with gr.Tab("📍 Utility Scatter Map"):
                         scat_out=gr.HTML(value=_map_html())
+                        gr.HTML(f'<p style="font-size:11px;color:#8892A4;margin:6px 2px;">ℹ️ {MAP_NOTE}</p>')
                     with gr.Tab("🔵 KMeans Cluster Map"):
                         clust_out=gr.HTML(value=_map_html())
+                        gr.HTML(f'<p style="font-size:11px;color:#8892A4;margin:6px 2px;">ℹ️ {MAP_NOTE} '
+                                'Clusters use SAIDI, SAIFI, storm events and storm damage — not location.</p>')
 
                 gr.HTML('<div style="font-size:13px;font-weight:700;color:#FAFAFA;padding:10px 0 6px;border-bottom:1px solid #2A3040;margin-bottom:8px;">📊 Risk Analysis</div>')
                 with gr.Tabs():
