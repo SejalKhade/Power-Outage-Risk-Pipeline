@@ -41,6 +41,9 @@ pyspark>=3.5.0           # PySpark Bronze→Silver pipeline (src/medallion_spark
 azure-storage-blob>=12.19.0  # ADLS Gen2 upload (src/adls_publish.py)
 azure-identity>=1.15.0       # DefaultAzureCredential chain (SP / MI / CLI)
 
+# Delta Lake (optional — for local Delta testing outside Databricks)
+delta-spark>=3.2.0           # Delta Lake on PySpark (use --delta flag in medallion_spark.py)
+
 # Utilities
 python-dotenv==1.0.1
 requests==2.32.3

@@ -1,0 +1,115 @@
+# Databricks Asset Bundle — Power Outage Risk Pipeline
+# Deploy with: databricks bundle deploy --target dev
+# Run with:    databricks bundle run power_outage_risk_job --target dev
+#
+# Requirements: Databricks CLI v0.200+  (pip install databricks-cli)
+# Docs: https://docs.databricks.com/dev-tools/bundles/index.html
+
+bundle:
+  name: power_outage_risk
+
+variables:
+  adls_account:
+    description: Azure Data Lake Storage Gen2 account name
+    default: ""
+  container:
+    description: ADLS container name
+    default: power-outage
+  prefix:
+    description: Path prefix inside the container
+    default: power-outage
+  cluster_node_type:
+    description: Databricks node type for the job cluster
+    default: Standard_DS3_v2   # 14 GB RAM, 4 cores — size up for full 1.5 GB CSV
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: ${workspace.host}   # set via: databricks configure --token
+
+  prod:
+    mode: production
+    workspace:
+      host: ${workspace.host}
+
+resources:
+  jobs:
+    power_outage_risk_job:
+      name: Power Outage Risk Pipeline
+      description: >
+        Bronze → Silver → Gold medallion pipeline on Azure Databricks.
+        Writes Delta Lake tables to ADLS Gen2. Validates Gold row count
+        against the DuckDB baseline (1,677 utilities).
+
+      # Daily at 06:00 UTC — matches EIA-861 data publication cadence
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: UTC
+        pause_status: UNPAUSED
+
+      # Job cluster — spun up per run, torn down after (cost-efficient)
+      job_clusters:
+        - job_cluster_key: medallion_cluster
+          new_cluster:
+            spark_version: "15.4.x-scala2.12"   # Databricks Runtime 15.4 LTS
+            node_type_id: ${var.cluster_node_type}
+            num_workers: 2
+            spark_conf:
+              spark.sql.extensions: io.delta.sql.DeltaSparkSessionExtension
+              spark.sql.catalog.spark_catalog: org.apache.spark.sql.delta.catalog.DeltaCatalog
+              spark.databricks.delta.preview.enabled: "true"
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+              first_on_demand: 1
+              spot_bid_max_price: -1
+            spark_env_vars:
+              ADLS_ACCOUNT_NAME: ${var.adls_account}
+
+      tasks:
+        - task_key: bronze_silver
+          description: Land raw CSV as Bronze Delta, validate and deduplicate to Silver
+          job_cluster_key: medallion_cluster
+          notebook_task:
+            notebook_path: ./notebooks/01_bronze_silver.py
+            base_parameters:
+              adls_account: ${var.adls_account}
+              container:    ${var.container}
+              prefix:       ${var.prefix}
+              batch_id:     ""   # auto-generated inside notebook
+          libraries:
+            - pypi:
+                package: delta-spark==3.2.0
+          timeout_seconds: 3600
+          max_retries: 2
+          min_retry_interval_millis: 30000
+          retry_on_timeout: false
+
+        - task_key: gold_delta
+          description: Aggregate Silver to Gold utility risk scores, write Delta, validate row count
+          depends_on:
+            - task_key: bronze_silver
+          job_cluster_key: medallion_cluster
+          notebook_task:
+            notebook_path: ./notebooks/02_gold_delta.py
+            base_parameters:
+              adls_account: ${var.adls_account}
+              container:    ${var.container}
+              prefix:       ${var.prefix}
+          libraries:
+            - pypi:
+                package: delta-spark==3.2.0
+          timeout_seconds: 3600
+          max_retries: 2
+          min_retry_interval_millis: 30000
+
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+        no_alert_for_skipped_runs: true
+
+      tags:
+        project: power-outage-risk
+        layer: medallion
+        engine: databricks

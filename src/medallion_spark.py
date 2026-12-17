@@ -1,16 +1,23 @@
 """
 medallion_spark.py
 ──────────────────
-PySpark implementation of the Bronze → Silver transformation.
+PySpark implementation of the Bronze → Silver → Gold transformation.
 Mirrors the DuckDB logic in src/medallion.py for distributed processing.
 
 When to use this vs DuckDB:
   - DuckDB (medallion.py)      : single machine, < 50 GB, fastest for one node
   - PySpark (this file)        : cluster / cloud (EMR, Databricks), > 50 GB datasets
 
+Delta Lake support (Databricks):
+  Pass --delta to write Silver and Gold as Delta tables instead of plain Parquet.
+  Delta gives ACID transactions, schema evolution, time-travel, and Z-order clustering.
+  On Databricks, Delta is the default format and requires no extra install.
+  Locally: pip install delta-spark
+
 Usage:
     python -m src.medallion_spark --raw data/raw/merged_utility_storm_2024.csv
-    spark-submit src/medallion_spark.py --raw data/raw/merged_utility_storm_2024.csv
+    python -m src.medallion_spark --raw data/raw/merged_utility_storm_2024.csv --delta
+    spark-submit src/medallion_spark.py --raw data/raw/merged_utility_storm_2024.csv --delta
 """
 
 from __future__ import annotations
@@ -47,21 +54,39 @@ def new_batch_id() -> str:
     return f"{ts}_{h}"
 
 
+def _write(df, path: str, fmt: str, mode: str = "overwrite", partition_by: str | None = None):
+    """Write DataFrame as Parquet or Delta. Delta gives ACID + time-travel on Databricks."""
+    writer = df.write.mode(mode).format(fmt)
+    if partition_by:
+        writer = writer.partitionBy(partition_by)
+    writer.save(path)
+
+
 def build_bronze_silver_spark(raw_csv: str, data_dir: str = "data",
-                               batch_id: str | None = None, limit: int | None = None):
+                               batch_id: str | None = None, limit: int | None = None,
+                               delta: bool = False):
     """
-    Bronze: land raw CSV as Parquet, all columns as strings, append-only.
+    Bronze: land raw CSV as Parquet (or Delta), all columns as strings, append-only.
     Silver: validate, type-cast, deduplicate, filter to 50 US states.
+    Set delta=True on Databricks for ACID transactions and time-travel.
     """
     from pyspark.sql import SparkSession
     from pyspark.sql import functions as F
     from pyspark.sql.types import DoubleType
 
-    spark = (SparkSession.builder
-             .appName("PowerOutageMedallion")
-             .config("spark.sql.shuffle.partitions", "8")
-             .config("spark.driver.memory", "4g")
-             .getOrCreate())
+    fmt = "delta" if delta else "parquet"
+
+    builder = (SparkSession.builder
+               .appName("PowerOutageMedallion")
+               .config("spark.sql.shuffle.partitions", "8")
+               .config("spark.driver.memory", "4g"))
+    if delta:
+        builder = (builder
+                   .config("spark.sql.extensions",
+                           "io.delta.sql.DeltaSparkSessionExtension")
+                   .config("spark.sql.catalog.spark_catalog",
+                           "org.apache.spark.sql.delta.catalog.DeltaCatalog"))
+    spark = builder.getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
 
     batch_id    = batch_id or new_batch_id()
@@ -86,9 +111,9 @@ def build_bronze_silver_spark(raw_csv: str, data_dir: str = "data",
 
     bronze_path = Path(data_dir) / "bronze_spark" / "outage_events" / f"batch_{batch_id}"
     bronze_path.mkdir(parents=True, exist_ok=True)
-    df_bronze.write.mode("overwrite").parquet(str(bronze_path))
+    _write(df_bronze, str(bronze_path), fmt)
     bronze_rows = df_bronze.count()
-    print(f"[BRONZE] Landed {bronze_rows:,} rows → {bronze_path}")
+    print(f"[BRONZE] Landed {bronze_rows:,} rows → {bronze_path}  (format={fmt})")
 
     # ── SILVER ────────────────────────────────────────────────────────
     print("\n[SILVER] Validating and transforming...")
@@ -117,15 +142,16 @@ def build_bronze_silver_spark(raw_csv: str, data_dir: str = "data",
     # 5. Write Silver
     silver_path = Path(data_dir) / "silver_spark"
     silver_path.mkdir(parents=True, exist_ok=True)
-    df_deduped.write.mode("overwrite").parquet(str(silver_path / "outage_events.parquet"))
+    silver_out = str(silver_path / ("outage_events" if delta else "outage_events.parquet"))
+    _write(df_deduped, silver_out, fmt)
     silver_rows = df_deduped.count()
 
     # 6. Write quarantine
     if quarantined > 0:
         df_quarantine = df_quarantine.withColumn("_quarantine_reason",
                                                   F.lit("state_not_in_50_us_states"))
-        df_quarantine.write.mode("overwrite").parquet(
-            str(silver_path / "quarantine.parquet"))
+        qpath = str(silver_path / ("quarantine" if delta else "quarantine.parquet"))
+        _write(df_quarantine, qpath, fmt)
 
     print(f"[SILVER] {silver_rows:,} rows | {quarantined} quarantined | {duplicates:,} duplicates removed")
 
@@ -133,6 +159,7 @@ def build_bronze_silver_spark(raw_csv: str, data_dir: str = "data",
     manifest = {
         "batch_id":    batch_id,
         "engine":      "PySpark",
+        "format":      fmt,
         "spark_version": spark.version,
         "bronze_rows": bronze_rows,
         "silver_rows": silver_rows,
@@ -162,8 +189,10 @@ def main():
     ap.add_argument("--raw",      default="data/raw/merged_utility_storm_2024.csv")
     ap.add_argument("--data-dir", default="data")
     ap.add_argument("--limit",    type=int, default=None, help="Dev only: first N rows")
+    ap.add_argument("--delta",    action="store_true",
+                    help="Write as Delta Lake tables (requires delta-spark or Databricks runtime)")
     a  = ap.parse_args()
-    build_bronze_silver_spark(a.raw, a.data_dir, limit=a.limit)
+    build_bronze_silver_spark(a.raw, a.data_dir, limit=a.limit, delta=a.delta)
 
 
 if __name__ == "__main__":

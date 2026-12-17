@@ -127,6 +127,29 @@ ValidateSource → LandBronze → BuildSilver → QualityGate → BuildGold → 
 - dbt triggered via dbt Cloud REST API
 - Completion webhook posts to Azure Monitor / Logic Apps
 
+### Azure Databricks — Delta Lake Notebooks + Asset Bundle Job
+
+`databricks/` contains two importable notebooks and a Databricks Asset Bundle job config:
+
+| File | Purpose |
+|---|---|
+| `notebooks/01_bronze_silver.py` | Land raw CSV as Bronze Delta (append, partitioned by `_batch_id`), validate + deduplicate to Silver Delta, enforce quality gate (>1% quarantine fails run) |
+| `notebooks/02_gold_delta.py` | Aggregate Silver → Gold utility risk scores, write Gold Delta tables, validate row count against DuckDB baseline (1,677 utilities), write manifest to ADLS |
+| `databricks.yml` | Databricks Asset Bundle — 2-task job, job cluster (Databricks Runtime 15.4 LTS), daily schedule 06:00 UTC, auto-retry with 30s backoff |
+
+Both notebooks use `dbutils.jobs.taskValues` to pass `batch_id`, `base_path`, and row counts between tasks — same pattern as the Airflow DAG's XCom.
+
+```bash
+# Deploy and run via Databricks CLI (v0.200+)
+databricks bundle deploy --target dev
+databricks bundle run power_outage_risk_job --target dev
+
+# Local Delta Lake testing (without a Databricks workspace)
+python -m src.medallion_spark --raw data/raw/merged_utility_storm_2024.csv --delta
+```
+
+`src/medallion_spark.py` now supports `--delta` flag: same Bronze→Silver logic, writes Delta format with ACID transactions and time-travel instead of plain Parquet.
+
 ### Microsoft Fabric — Lakehouse Shortcut → Warehouse → Power BI
 
 `azure/fabric/README_fabric.md` documents the final analytics layer:
@@ -166,7 +189,7 @@ python -m src.adls_publish --data-dir data --batch-id <id> --synapse-ddl
 | ML | Scikit-learn · XGBoost · LightGBM · MLflow (28 experiments) |
 | Explainability | SHAP — per-utility top drivers, beeswarm + summary plots |
 | Cloud (AWS) | AWS S3 · AWS Athena · boto3 |
-| Cloud (Azure) | ADLS Gen2 · Azure Data Factory · Azure Databricks · Microsoft Fabric · Power BI |
+| Cloud (Azure) | ADLS Gen2 · Azure Databricks (Delta Lake) · Azure Data Factory · Microsoft Fabric · Power BI |
 | API | FastAPI · Pydantic · Uvicorn |
 | Dashboard | Gradio · Folium · Plotly |
 | DevOps | Docker · GitHub Actions CI · Hugging Face Spaces |
@@ -276,6 +299,11 @@ Power-Outage-Risk-Pipeline/
 │   ├── models/gold/state_risk_summary.sql
 │   ├── dbt_project.yml
 │   └── profiles.yml
+├── databricks/
+│   ├── notebooks/
+│   │   ├── 01_bronze_silver.py  Bronze Delta (append) + Silver Delta + quality gate
+│   │   └── 02_gold_delta.py     Gold Delta + row-count validation vs DuckDB baseline + manifest
+│   └── databricks.yml           Asset Bundle job: 2 tasks, DBR 15.4 LTS, daily 06:00 UTC
 ├── azure/
 │   ├── adf/
 │   │   └── pipeline.json        ARM-deployable ADF pipeline (8 activities, mirrors Airflow DAG)
